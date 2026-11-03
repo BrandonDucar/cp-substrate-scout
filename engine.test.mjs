@@ -1,0 +1,13 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {run} from './engine.mjs';import {sample} from './example.mjs';
+const copy=()=>structuredClone(sample);
+test('matches supplied evidence without selecting a provider',async()=>{const r=await run(copy());assert.equal(r.result.candidates[0].state,'MATCHES_SUPPLIED_REQUIREMENTS');assert.equal(r.result.selection,null);assert.equal(r.externalEffects,0);});
+test('missing measurement remains unknown',async()=>{const j=copy();j.task.candidates[0].evidence=null;assert.equal((await run(j)).result.candidates[0].state,'UNKNOWN');});
+test('privacy is a hard rejection',async()=>{const j=copy();j.task.candidates[0].location='remote';assert.ok((await run(j)).result.candidates[0].reasons.includes('PRIVACY_MISMATCH'));});
+test('unsupported operation is not a match',async()=>{const j=copy();j.task.candidates[0].operations=['other'];assert.equal((await run(j)).result.candidates[0].state,'INCOMPATIBLE');});
+test('unrelated workload evidence is rejected',async()=>{const j=copy();j.task.candidates[0].evidence.workloadDigest='b'.repeat(64);await assert.rejects(run(j),/bind/);});
+test('synthetic evidence cannot be relabelled measured',async()=>{const j=copy();j.task.candidates[0].evidence.class='MEASURED';await assert.rejects(run(j),/class/);});
+test('quality and resource floors apply together',async()=>{const j=copy(),e=j.task.candidates[0].evidence;e.quality=0;e.latencyMs=10000;e.costUnits=10000;e.energyJ=10000;assert.equal((await run(j)).result.candidates[0].reasons.length,4);});
+test('cost units must agree',async()=>{const j=copy();j.task.candidates[0].evidence.costUnit='credits';assert.ok((await run(j)).result.candidates[0].reasons.includes('COST_UNIT_MISMATCH'));});
+test('no caller-supplied provider action accepted',async()=>{const j=copy();j.task.callProvider=true;await assert.rejects(run(j),/unsupported/);});
+test('rejects negative evidence and duplicate candidates',async()=>{const j=copy();j.task.candidates[0].evidence.costUnits=-1;await assert.rejects(run(j),/Negative/);const k=copy();k.task.candidates.push(structuredClone(k.task.candidates[0]));await assert.rejects(run(k),/Duplicate/);});
+test('internal use and deterministic output',async()=>{const j=copy();j.mode='internal';const b=JSON.stringify(j);assert.deepEqual(await run(j),await run(j));assert.equal(JSON.stringify(j),b);});

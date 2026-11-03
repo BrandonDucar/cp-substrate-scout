@@ -1,0 +1,40 @@
+{
+  "id": "ROLE-CP13",
+  "name": "Substrate Scout",
+  "newIdentity": "CANDIDATE_ONLY_NOT_CREATED",
+  "assignment": "Possible OxAlpha research specialization only after actual admission; otherwise bounded Codex research",
+  "candidates": [
+    "CP-019",
+    "CP-024",
+    "CP-025"
+  ],
+  "input": "A real workload contract and versioned hardware/provider/specification evidence",
+  "output": "Compatibility matrix, unsupported operations, benchmark design and access prerequisites",
+  "veto": "No provider calls, purchases, credentials, substitution or invented measured savings.",
+  "whySeparate": "Translates across hardware, compiler semantics and economics. It is not another generic technology-news agent.",
+  "version": "0.1.0",
+  "roleBriefVersion": "0.2.0",
+  "productId": "CP-PRODUCT-013",
+  "publicName": "CP ComputeFit",
+  "publicDescription": "Check whether a computing option fits a precise workload.",
+  "internalName": "Substrate Scout",
+  "stage": "IMPLEMENTED_OFFLINE_KERNEL",
+  "runtime": "DETERMINISTIC_OFFLINE_WORKER",
+  "modes": [
+    "internal",
+    "standalone",
+    "hybrid"
+  ],
+  "repository": "https://github.com/BrandonDucar/cp-substrate-scout",
+  "repositoryState": "LOCAL_SOURCE_REMOTE_RELEASE_PENDING",
+  "active": false,
+  "modelBrain": null,
+  "authorityGranted": false,
+  "appBindings": "Derived from the CP capability homes; design mapping, not live routing.",
+  "contract": {
+    "schema": "cp.product-job.v1",
+    "version": "0.1.0",
+    "source": "BrandonDucar/ecosystem-bro/product-contract.mjs",
+    "sha256": "47792f2aec87c93898e816284d1aaea4cf79a59df9820163d841a0df00d7715a"
+  }
+}
